@@ -7,6 +7,13 @@
 - Keep theme changes centralized in `src/app/global.css` and preserve the root Radix Theme configuration and stylesheet import order in `src/app/layout.tsx`.
 - Do not introduce another component library, a light theme, or additional accent colors unless the user explicitly requests them.
 
+## API request formatting
+
+- Use the OpenAPI specification in `aircraft-maintenance-api.json` as the source of truth when implementing or changing API requests. Read the relevant operation and referenced schemas before writing request code.
+- Match the specification's HTTP methods, endpoint paths, path and query parameters, headers, content types, and request body schemas, including required fields, types, formats, and enum values.
+- Follow any authentication requirements defined by the specification. Do not invent endpoints, request fields, or status values.
+- If `aircraft-maintenance-api.json` is unavailable or does not define the required operation, ask for the specification or clarification before implementing that request.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
