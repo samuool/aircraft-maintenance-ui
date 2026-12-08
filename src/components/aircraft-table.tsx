@@ -1,9 +1,14 @@
 "use client";
 
-import { Table, Text } from "@radix-ui/themes";
+import { Button, Table, Text } from "@radix-ui/themes";
 import { useAircraft } from "@/context/aircraft";
 
-export function AircraftTable() {
+interface AircraftTableProps {
+  selectedTailNumber: string | null;
+  onSelect: (tailNumber: string) => void;
+}
+
+export function AircraftTable({ selectedTailNumber, onSelect }: AircraftTableProps) {
   const { aircraft, isLoading, error } = useAircraft();
 
   if (isLoading) {
@@ -33,8 +38,24 @@ export function AircraftTable() {
               <Table.Cell colSpan={5}>No aircraft found.</Table.Cell>
             </Table.Row>
           ) : aircraft.map((item) => (
-            <Table.Row key={item.tail_number}>
-              <Table.RowHeaderCell>{item.tail_number}</Table.RowHeaderCell>
+            <Table.Row
+              key={item.tail_number}
+              className="aircraft-selectable-row"
+              data-selected={selectedTailNumber === item.tail_number}
+              onClick={() => onSelect(item.tail_number)}
+            >
+              <Table.RowHeaderCell>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="aircraft-select-button"
+                  aria-label={`Select aircraft ${item.tail_number}`}
+                  aria-pressed={selectedTailNumber === item.tail_number}
+                  aria-controls="aircraft-metadata"
+                >
+                  {item.tail_number}
+                </Button>
+              </Table.RowHeaderCell>
               <Table.Cell>{item.model_number}</Table.Cell>
               <Table.Cell>{item.manufacturer ?? "—"}</Table.Cell>
               <Table.Cell>{item.flight_hours ?? "—"}</Table.Cell>

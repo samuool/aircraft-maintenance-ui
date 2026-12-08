@@ -6,6 +6,7 @@ import { Button, Card, Flex, Heading, Text, TextField } from "@radix-ui/themes";
 import { Toast } from "radix-ui";
 import { useAircraft } from "@/context/aircraft";
 import { AircraftTable } from "@/components/aircraft-table";
+import { AircraftMetadataCard } from "@/components/aircraft-metadata-card";
 
 const fields = [
   { name: "tail_number", label: "Tail number" },
@@ -17,7 +18,9 @@ type FieldName = typeof fields[number]["name"];
 const emptyValues = { tail_number: "", model_number: "", manufacturer: "", flight_hours: "" };
 
 export function AircraftDashboard() {
-  const { addAircraft } = useAircraft();
+  const { aircraft, addAircraft } = useAircraft();
+  const [selectedTailNumber, setSelectedTailNumber] = useState<string | null>(null);
+  const selectedAircraft = aircraft.find((item) => item.tail_number === selectedTailNumber) ?? null;
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState(emptyValues);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
@@ -143,7 +146,13 @@ export function AircraftDashboard() {
         </Card>
       )}
 
-      <AircraftTable />
+      <Flex direction="column" gap="2">
+        <AircraftTable
+          selectedTailNumber={selectedAircraft?.tail_number ?? null}
+          onSelect={setSelectedTailNumber}
+        />
+        <AircraftMetadataCard aircraft={selectedAircraft} />
+      </Flex>
       {notification && (
         <Toast.Root key={notification.id} className="aircraft-toast">
           <Toast.Title>{notification.message}</Toast.Title>
