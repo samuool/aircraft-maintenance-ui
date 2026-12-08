@@ -1,3 +1,12 @@
+## UI components and theme
+
+- Use Radix UI components for application UI. Use the installed `@radix-ui/themes` components whenever an appropriate component exists; use Radix Primitives for additional accessible interactions when needed.
+- Preserve Radix accessibility behavior, keyboard interactions, and focus indicators when composing or styling components.
+- Adhere to the permanent dark theme: black page backgrounds, slate elevated dashboard surfaces and borders, and white text and accents.
+- Treat `src/app/global.css` as the source of truth for the color palette and Radix theme token overrides. Use its shared CSS variables rather than hardcoded colors in components or inline styles.
+- Keep theme changes centralized in `src/app/global.css` and preserve the root Radix Theme configuration and stylesheet import order in `src/app/layout.tsx`.
+- Do not introduce another component library, a light theme, or additional accent colors unless the user explicitly requests them.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
