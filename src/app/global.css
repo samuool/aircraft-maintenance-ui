@@ -1,0 +1,81 @@
+:root {
+  color-scheme: dark;
+  --background: #000000;
+  --surface: #1c2024;
+  --border: #363a3f;
+  --foreground: #ffffff;
+  --accent: #ffffff;
+  --accent-hover: #edeef0;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.radix-themes {
+  --default-font-family: var(--font-sans);
+  --color-background: var(--background);
+  --color-panel-solid: var(--surface);
+  --color-panel-translucent: var(--surface);
+  --color-surface: var(--surface);
+  --gray-12: var(--foreground);
+  --accent-9: var(--accent);
+  --accent-10: var(--accent-hover);
+  --accent-11: var(--accent);
+  --accent-12: var(--foreground);
+  --accent-contrast: var(--background);
+  --accent-surface: var(--surface);
+  --accent-indicator: var(--accent);
+  --accent-track: var(--accent);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.home {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 36rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background: var(--surface);
+  --base-card-surface-box-shadow: 0 0 0 1px var(--border);
+}
+
+.welcome-heading {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.welcome-description {
+  margin-top: 1rem;
+  line-height: 1.7;
+}
