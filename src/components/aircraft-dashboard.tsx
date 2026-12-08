@@ -10,10 +10,9 @@ import { AddButton } from "@/components/add-button";
 import { CreationFormCard } from "@/components/creation-form-card";
 import { aircraftFields, issueFields } from "@/lib/creation-fields";
 import type { IssueSeverity } from "@/lib/creation-fields";
-import { createIssue } from "@/lib/issues";
 
 export function AircraftDashboard() {
-  const { aircraft, addAircraft } = useAircraft();
+  const { aircraft, addAircraft, addIssue } = useAircraft();
   const [selectedTailNumber, setSelectedTailNumber] = useState<string | null>(null);
   const selectedAircraft = aircraft.find((item) => item.tail_number === selectedTailNumber) ?? null;
   const [open, setOpen] = useState(false);
@@ -58,7 +57,7 @@ export function AircraftDashboard() {
           <CreationFormCard
             key={selectedAircraft.tail_number}
             id="add-issue-card" title="Add issue" subtitle={selectedAircraft.tail_number} open={issueOpen} fields={issueFields}
-            onSubmit={(values) => createIssue(selectedAircraft.tail_number, {
+            onSubmit={(values) => addIssue(selectedAircraft.tail_number, {
               title: values.title, description: values.description,
               estimated_cost: Number(values.estimated_cost), estimated_manhours: Number(values.estimated_manhours),
               severity: values.severity as IssueSeverity,

@@ -4,6 +4,11 @@
   --background-glow: #59636e;
   --background-shade: #292e34;
   --validation-error: #ff8585;
+  --severity-low: #facc15;
+  --severity-medium: #fb923c;
+  --severity-high: #f87171;
+  --status-ready: #4ade80;
+  --status-grounded: var(--severity-high);
   --surface: #1c2024;
   --border: #363a3f;
   --foreground: #ffffff;
@@ -288,4 +293,40 @@ body {
   min-width: 0;
   max-width: calc(100vw - 2rem);
   height: auto;
+}
+
+.aircraft-issues-section {
+  min-width: 0;
+  margin-top: 1rem;
+}
+
+.aircraft-issues-section > [role="alert"] {
+  margin: 0 0 0.75rem;
+}
+
+.aircraft-issues-table .issue-description {
+  min-width: 16rem;
+  max-width: 28rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.issue-severity[data-severity="low"] {
+  color: var(--severity-low);
+}
+
+.issue-severity[data-severity="medium"] {
+  color: var(--severity-medium);
+}
+
+.issue-severity[data-severity="high"] {
+  color: var(--severity-high);
+}
+
+.aircraft-status[data-status="READY"] {
+  color: var(--status-ready);
+}
+
+.aircraft-status[data-status="GROUNDED"] {
+  color: var(--status-grounded);
 }

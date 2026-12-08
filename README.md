@@ -51,4 +51,12 @@ Successful creation adds the returned record to the shared table, resets and clo
 
 Select an aircraft and use the Issue + button at the bottom of its metadata card. The shared creation form opens immediately below it and requires title, description, estimated cost, estimated manhours, and severity. Severity is restricted to low, medium, or high using a dropdown. The selected tail number is included in the heading and request URL, never in the JSON body.
 
-The UI posts to `/api/aircraft/{tailNumber}/issue`, rewritten to the backend. Successful creation closes and resets the form and shows a toast; failures preserve the draft and show a readable error. Switching aircraft closes and resets the draft. Selection changes and issue submission controls are disabled while an issue request is pending. Issue listing and lifecycle controls are deferred.
+The UI posts to `/api/aircraft/{tailNumber}/issue`, rewritten to the backend. Successful creation closes and resets the form and shows a toast; failures preserve the draft and show a readable error. Switching aircraft closes and resets the draft. Selection changes and issue submission controls are disabled while an issue request is pending. Issues are listed in the selected aircraft’s metadata card; lifecycle controls are deferred.
+
+## Aircraft issues table
+
+After loading aircraft, `AircraftProvider` fetches `GET /api/aircraft/{tailNumber}/issue` for every aircraft, including newly added aircraft. `useAircraft()` exposes per-aircraft issue lists with independent loading and error states through `issuesByAircraft`. Selecting an aircraft reads its cached issues without another request. The metadata card displays every issue field: ID, tail number, title, description, severity, estimated cost, and estimated manhours.
+
+Issue creation uses the provider’s `addIssue()` method so the returned issue appears immediately. Pending list requests merge newly created records by ID rather than overwriting them. Requests are cancelled when the provider unmounts; a failure for one aircraft does not block the others.
+
+The aircraft table derives Status from the issue context: READY (green) when a successfully loaded list has no high-severity issues, or GROUNDED (red) when any issue has high severity. Pending and failed issue requests show Loading… or Unavailable instead of assuming readiness. Creating a high-severity issue updates the aircraft status immediately.

@@ -1,3 +1,7 @@
+"use client";
+
+import { useAircraft } from "@/context/aircraft";
+import { AircraftIssuesTable } from "@/components/aircraft-issues-table";
 import type { Ref } from "react";
 import { AddButton } from "@/components/add-button";
 import { Card, Flex, Heading, Text } from "@radix-ui/themes";
@@ -12,6 +16,8 @@ interface AircraftMetadataCardProps {
 }
 
 export function AircraftMetadataCard({ aircraft, issueOpen, issueSubmitting, issueButtonRef, onAddIssue }: AircraftMetadataCardProps) {
+  const { issuesByAircraft } = useAircraft();
+
   return (
     <Card asChild size="3" className="aircraft-metadata-card">
       <section id="aircraft-metadata" aria-label="Aircraft metadata" aria-live="polite">
@@ -41,6 +47,7 @@ export function AircraftMetadataCard({ aircraft, issueOpen, issueSubmitting, iss
         ) : (
           <Text as="p" size="2" className="aircraft-metadata-empty">no aircraft selected</Text>
         )}
+        {aircraft && <AircraftIssuesTable tailNumber={aircraft.tail_number} state={issuesByAircraft[aircraft.tail_number]} />}
       </section>
     </Card>
   );

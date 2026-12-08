@@ -8,7 +8,7 @@ import { aircraftFixtures } from "@/test/aircraft-fixtures";
 vi.mock("@/context/aircraft", () => ({ useAircraft: vi.fn() }));
 
 function renderDashboard(addAircraft = vi.fn()) {
-  vi.mocked(useAircraft).mockReturnValue({ aircraft: aircraftFixtures, isLoading: false, error: null, addAircraft });
+  vi.mocked(useAircraft).mockReturnValue({ aircraft: aircraftFixtures, isLoading: false, error: null, addAircraft, addIssue: vi.fn(), issuesByAircraft: {} });
   render(<Theme><AircraftDashboard /></Theme>);
   fireEvent.click(screen.getByRole("button", { name: "Add aircraft" }));
   return addAircraft;

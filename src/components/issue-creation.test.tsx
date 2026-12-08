@@ -18,7 +18,7 @@ beforeEach(() => {
 });
 
 function renderDashboard() {
-  vi.mocked(useAircraft).mockReturnValue({ aircraft: aircraftFixtures, isLoading: false, error: null, addAircraft: vi.fn() });
+  vi.mocked(useAircraft).mockReturnValue({ aircraft: aircraftFixtures, isLoading: false, error: null, addAircraft: vi.fn(), addIssue: createIssue, issuesByAircraft: {} });
   render(<Theme><AircraftDashboard /></Theme>);
 }
 

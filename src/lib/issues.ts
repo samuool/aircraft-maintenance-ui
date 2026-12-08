@@ -31,3 +31,15 @@ export async function createIssue(tailNumber: string, data: IssueCreate): Promis
   }
   return response.json();
 }
+
+export async function fetchIssues(tailNumber: string, signal?: AbortSignal): Promise<Issue[]> {
+  const response = await fetch(`/api/aircraft/${encodeURIComponent(tailNumber)}/issue`, {
+    method: "GET",
+    headers: { Accept: "application/json" },
+    signal,
+  });
+  if (!response.ok) {
+    throw new Error(`Unable to load issues (${response.status}).`);
+  }
+  return response.json();
+}
