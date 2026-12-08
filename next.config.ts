@@ -6,7 +6,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   async rewrites() {
-    return [{ source: "/api/aircraft", destination: `${apiBaseUrl}/aircraft` }];
+    return [
+      { source: "/api/aircraft", destination: `${apiBaseUrl}/aircraft` },
+      { source: "/api/aircraft/:tailId/issue", destination: `${apiBaseUrl}/aircraft/:tailId/issue` },
+    ];
   },
 };
 

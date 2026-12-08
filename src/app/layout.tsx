@@ -16,6 +16,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>
         <Theme
+          className="app-theme"
           appearance="dark"
           accentColor="gray"
           grayColor="slate"

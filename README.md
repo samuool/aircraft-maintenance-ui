@@ -39,10 +39,16 @@ The root layout wraps all page children in `AircraftProvider` inside the dark Ra
 
 `src/app/global.css` defines the shared lighter slate background with a blurred gradient texture, dark slate surfaces, white text and accents, Radix token overrides, and responsive layout. Import Radix styles before the global stylesheet and use shared CSS variables for future components.
 
-Tests cover the aircraft request's shape and response handling, HTTP failures, and home-page table contents using a mocked `useAircraft()` hook. Tests make no live API calls. No authentication or issue workflows are included yet.
+Tests cover the aircraft request's shape and response handling, HTTP failures, and home-page table contents using a mocked `useAircraft()` hook. Tests make no live API calls. No authentication or issue lifecycle controls are included yet.
 
 ## Adding aircraft
 
 Use the + button beside Aircraft to expand the form. All four fields are required in the UI, including manufacturer and flight hours (which the API itself makes optional). Apply validates trimmed text, normalizes the tail number to uppercase, and sends flight hours as a finite, nonnegative JSON number. Blank or invalid fields shake and receive red outlines and messages; reduced-motion preferences disable the shake.
 
 Successful creation adds the returned record to the shared table, resets and closes the form, and shows a bottom-right toast. Failures preserve the inputs and show an error toast. Submission controls are disabled while the request is pending; POST requests are never retried automatically.
+
+## Creating issues
+
+Select an aircraft and use the Issue + button at the bottom of its metadata card. The shared creation form opens immediately below it and requires title, description, estimated cost, estimated manhours, and severity. Severity is restricted to low, medium, or high using a dropdown. The selected tail number is included in the heading and request URL, never in the JSON body.
+
+The UI posts to `/api/aircraft/{tailNumber}/issue`, rewritten to the backend. Successful creation closes and resets the form and shows a toast; failures preserve the draft and show a readable error. Switching aircraft closes and resets the draft. Selection changes and issue submission controls are disabled while an issue request is pending. Issue listing and lifecycle controls are deferred.

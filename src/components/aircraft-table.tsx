@@ -5,10 +5,11 @@ import { useAircraft } from "@/context/aircraft";
 
 interface AircraftTableProps {
   selectedTailNumber: string | null;
+  selectionDisabled?: boolean;
   onSelect: (tailNumber: string) => void;
 }
 
-export function AircraftTable({ selectedTailNumber, onSelect }: AircraftTableProps) {
+export function AircraftTable({ selectedTailNumber, onSelect, selectionDisabled = false }: AircraftTableProps) {
   const { aircraft, isLoading, error } = useAircraft();
 
   if (isLoading) {
@@ -42,10 +43,11 @@ export function AircraftTable({ selectedTailNumber, onSelect }: AircraftTablePro
               key={item.tail_number}
               className="aircraft-selectable-row"
               data-selected={selectedTailNumber === item.tail_number}
-              onClick={() => onSelect(item.tail_number)}
+              onClick={() => { if (!selectionDisabled) onSelect(item.tail_number); }}
             >
               <Table.RowHeaderCell>
                 <Button
+                  disabled={selectionDisabled}
                   type="button"
                   variant="ghost"
                   className="aircraft-select-button"

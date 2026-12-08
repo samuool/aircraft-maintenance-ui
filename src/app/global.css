@@ -45,10 +45,13 @@ body {
   --accent-surface: var(--surface);
   --accent-indicator: var(--accent);
   --accent-track: var(--accent);
+  color: var(--foreground);
+}
+
+.app-theme {
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--background);
-  color: var(--foreground);
 }
 
 :focus-visible {
@@ -96,12 +99,12 @@ body {
   border: 0;
 }
 
-.radix-themes {
+.app-theme {
   position: relative;
   isolation: isolate;
 }
 
-.radix-themes::before {
+.app-theme::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -254,4 +257,35 @@ body {
 .aircraft-metadata-fields dd {
   margin: 0.25rem 0 0;
   overflow-wrap: anywhere;
+}
+
+.aircraft-issue-action {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.creation-field-wide {
+  grid-column: 1 / -1;
+}
+
+.creation-field-wide textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.creation-select {
+  align-self: flex-start;
+  width: max-content;
+  max-width: 100%;
+}
+
+.creation-select:focus-visible:not(.is-invalid) {
+  outline: none;
+}
+
+.creation-select-content {
+  width: max-content;
+  min-width: 0;
+  max-width: calc(100vw - 2rem);
+  height: auto;
 }

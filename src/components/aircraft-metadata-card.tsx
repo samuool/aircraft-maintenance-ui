@@ -1,11 +1,25 @@
-import { Card, Heading, Text } from "@radix-ui/themes";
+import type { Ref } from "react";
+import { AddButton } from "@/components/add-button";
+import { Card, Flex, Heading, Text } from "@radix-ui/themes";
 import type { Aircraft } from "@/lib/aircraft";
 
-export function AircraftMetadataCard({ aircraft }: { aircraft: Aircraft | null }) {
+interface AircraftMetadataCardProps {
+  aircraft: Aircraft | null;
+  issueOpen: boolean;
+  issueSubmitting: boolean;
+  issueButtonRef: Ref<HTMLButtonElement>;
+  onAddIssue: () => void;
+}
+
+export function AircraftMetadataCard({ aircraft, issueOpen, issueSubmitting, issueButtonRef, onAddIssue }: AircraftMetadataCardProps) {
   return (
     <Card asChild size="3" className="aircraft-metadata-card">
       <section id="aircraft-metadata" aria-label="Aircraft metadata" aria-live="polite">
-        <Heading as="h2" size="4">Aircraft metadata</Heading>
+          <Heading as="h2" size="4">Aircraft metadata</Heading>
+        <Flex align="center" gap="3" className="aircraft-issue-action">
+          <AddButton ref={issueButtonRef} aria-label="Add issue" aria-expanded={issueOpen} aria-controls="add-issue-card" disabled={!aircraft || issueSubmitting} onClick={onAddIssue} />
+          <Text size="3" weight="bold">Issue</Text>
+        </Flex>
         {aircraft ? (
           <dl className="aircraft-metadata-fields">
             {[
