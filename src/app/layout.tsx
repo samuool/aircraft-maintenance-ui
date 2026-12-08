@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Theme } from "@radix-ui/themes";
+import { AircraftProvider } from "@/context/aircraft";
 import "@radix-ui/themes/styles.css";
 import "./global.css";
 
@@ -21,7 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           panelBackground="solid"
           radius="medium"
         >
-          {children}
+          <AircraftProvider>{children}</AircraftProvider>
         </Theme>
       </body>
     </html>

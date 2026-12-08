@@ -1,19 +1,25 @@
 # Aircraft Maintenance UI
 
-A front-end foundation for tracking aircraft assets and maintenance issues through creation, scheduling, completion, and cancellation.
-
-Built with Next.js App Router, React, strict TypeScript, and Radix Themes. The initial home page contains a single welcome card; workflows and data will be added in later iterations.
+An aircraft dashboard built with Next.js App Router, React, strict TypeScript, and Radix Themes.
 
 ## Getting started
 
-Use Node.js 22 LTS or newer and npm.
+Use Node.js 22.13.1 or newer and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. Start the adjacent `aircraft-maintenance-api` backend separately following its README. The UI loads aircraft when its context provider mounts and displays all five response fields. Loading, empty, and failed requests have explicit messages.
+
+## API configuration
+
+The browser calls `GET /api/aircraft`. A Next.js rewrite forwards it to `GET /aircraft` on the backend, avoiding cross-origin browser requests. The default backend origin is `http://127.0.0.1:8000`.
+
+To change it, copy `.env.example` to `.env.local` and set `API_BASE_URL`. Restart the development server after changes. Production rewrites are resolved at build time, so set this variable before running `npm run build` and rebuild when changing it.
+
+`aircraft-maintenance-api.json` is the API contract, refreshed from the adjacent FastAPI application's generated OpenAPI schema. Aircraft fields are `tail_number`, `model_number`, `manufacturer`, `flight_hours`, and `created_at`. Metadata can be null; the table displays an em dash for missing metadata and preserves zero and fractional flight hours. Timestamps are displayed as returned ISO strings.
 
 ## Commands
 
@@ -24,13 +30,19 @@ Open http://localhost:3000.
 | `npm start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Generate Next.js route types and check TypeScript |
+| `npm test` | Run the focused Vitest tests once |
+| `npm run test:watch` | Run Vitest in watch mode |
 
 ## Structure and styling
 
-- `src/app/layout.tsx` provides metadata and the permanent dark Radix Theme.
-- `src/app/page.tsx` renders the home-page welcome card.
-- `src/app/global.css` defines the shared black background, slate surfaces, white text and accents, Radix token overrides, and responsive layout.
+The root layout wraps all page children in `AircraftProvider` inside the dark Radix Theme. Client components consume `{ aircraft, isLoading, error }` with `useAircraft()` rather than receiving data through props. Requests are cancelled on provider cleanup; there is no polling or automatic retry.
 
-Import Radix styles before the global stylesheet so application theme overrides take precedence. Use shared CSS variables for future components rather than inline colors.
+`src/app/global.css` defines the shared lighter slate background with a blurred gradient texture, dark slate surfaces, white text and accents, Radix token overrides, and responsive layout. Import Radix styles before the global stylesheet and use shared CSS variables for future components.
 
-No backend, persistence, authentication, or testing framework is included.
+Tests cover the aircraft request's shape and response handling, HTTP failures, and home-page table contents using a mocked `useAircraft()` hook. Tests make no live API calls. No authentication or issue workflows are included yet.
+
+## Adding aircraft
+
+Use the + button beside Aircraft to expand the form. All four fields are required in the UI, including manufacturer and flight hours (which the API itself makes optional). Apply validates trimmed text, normalizes the tail number to uppercase, and sends flight hours as a finite, nonnegative JSON number. Blank or invalid fields shake and receive red outlines and messages; reduced-motion preferences disable the shake.
+
+Successful creation adds the returned record to the shared table, resets and closes the form, and shows a bottom-right toast. Failures preserve the inputs and show an error toast. Submission controls are disabled while the request is pending; POST requests are never retried automatically.

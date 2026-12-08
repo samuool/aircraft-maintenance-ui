@@ -1,1 +1,302 @@
-{"openapi":"3.1.0","info":{"title":"Aircraft Maintenance API","version":"0.1.0"},"paths":{"/aircraft":{"get":{"tags":["aircraft"],"summary":"Enumerate Aircraft","operationId":"enumerate_aircraft_aircraft_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"items":{"$ref":"#/components/schemas/Aircraft"},"type":"array","title":"Response Enumerate Aircraft Aircraft Get"}}}}}},"post":{"tags":["aircraft"],"summary":"Create Aircraft","operationId":"create_aircraft_aircraft_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/AircraftCreate"}}},"required":true},"responses":{"201":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Aircraft"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/aircraft/{tail_number}":{"delete":{"tags":["aircraft"],"summary":"Delete Aircraft","operationId":"delete_aircraft_aircraft__tail_number__delete","parameters":[{"name":"tail_number","in":"path","required":true,"schema":{"type":"string","minLength":1,"maxLength":20,"title":"Tail Number"}}],"responses":{"204":{"description":"Successful Response"},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/health":{"get":{"tags":["health"],"summary":"Healthcheck","operationId":"healthcheck_health_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HealthResponse"}}}}}}}},"components":{"schemas":{"Aircraft":{"properties":{"tail_number":{"type":"string","pattern":"^[A-Z0-9-]+$","title":"Tail Number"},"model_number":{"type":"string","maxLength":10,"minLength":1,"title":"Model Number"},"created_at":{"type":"string","format":"date-time","title":"Created At"}},"type":"object","required":["tail_number","model_number","created_at"],"title":"Aircraft"},"AircraftCreate":{"properties":{"tail_number":{"type":"string","maxLength":20,"minLength":1,"title":"Tail Number"},"model_number":{"type":"string","maxLength":10,"minLength":1,"title":"Model Number"}},"additionalProperties":false,"type":"object","required":["tail_number","model_number"],"title":"AircraftCreate"},"HTTPValidationError":{"properties":{"detail":{"items":{"$ref":"#/components/schemas/ValidationError"},"type":"array","title":"Detail"}},"type":"object","title":"HTTPValidationError"},"HealthResponse":{"properties":{"status":{"type":"string","const":"ok","title":"Status"}},"type":"object","required":["status"],"title":"HealthResponse"},"ValidationError":{"properties":{"loc":{"items":{"anyOf":[{"type":"string"},{"type":"integer"}]},"type":"array","title":"Location"},"msg":{"type":"string","title":"Message"},"type":{"type":"string","title":"Error Type"},"input":{"title":"Input"},"ctx":{"type":"object","title":"Context"}},"type":"object","required":["loc","msg","type"],"title":"ValidationError"}}}}
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Aircraft Maintenance API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/aircraft": {
+      "get": {
+        "tags": [
+          "aircraft"
+        ],
+        "summary": "Enumerate Aircraft",
+        "operationId": "enumerate_aircraft_aircraft_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Aircraft"
+                  },
+                  "type": "array",
+                  "title": "Response Enumerate Aircraft Aircraft Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "aircraft"
+        ],
+        "summary": "Create Aircraft",
+        "operationId": "create_aircraft_aircraft_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AircraftCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Aircraft"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/aircraft/{tail_number}": {
+      "delete": {
+        "tags": [
+          "aircraft"
+        ],
+        "summary": "Delete Aircraft",
+        "operationId": "delete_aircraft_aircraft__tail_number__delete",
+        "parameters": [
+          {
+            "name": "tail_number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20,
+              "title": "Tail Number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Healthcheck",
+        "operationId": "healthcheck_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Aircraft": {
+        "properties": {
+          "tail_number": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+$",
+            "title": "Tail Number"
+          },
+          "model_number": {
+            "type": "string",
+            "maxLength": 10,
+            "minLength": 1,
+            "title": "Model Number"
+          },
+          "manufacturer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manufacturer"
+          },
+          "flight_hours": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flight Hours"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tail_number",
+          "model_number",
+          "created_at"
+        ],
+        "title": "Aircraft"
+      },
+      "AircraftCreate": {
+        "properties": {
+          "tail_number": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Tail Number"
+          },
+          "model_number": {
+            "type": "string",
+            "maxLength": 10,
+            "minLength": 1,
+            "title": "Model Number"
+          },
+          "manufacturer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manufacturer"
+          },
+          "flight_hours": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flight Hours"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tail_number",
+          "model_number"
+        ],
+        "title": "AircraftCreate"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

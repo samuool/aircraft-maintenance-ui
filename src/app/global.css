@@ -1,6 +1,9 @@
 :root {
   color-scheme: dark;
-  --background: #000000;
+  --background: #363a3f;
+  --background-glow: #59636e;
+  --background-shade: #292e34;
+  --validation-error: #ff8585;
   --surface: #1c2024;
   --border: #363a3f;
   --foreground: #ffffff;
@@ -38,7 +41,7 @@ body {
   --accent-10: var(--accent-hover);
   --accent-11: var(--accent);
   --accent-12: var(--foreground);
-  --accent-contrast: var(--background);
+  --accent-contrast: var(--surface);
   --accent-surface: var(--surface);
   --accent-indicator: var(--accent);
   --accent-track: var(--accent);
@@ -54,28 +57,158 @@ body {
 }
 
 .home {
-  display: grid;
-  min-height: 100vh;
-  min-height: 100dvh;
-  place-items: center;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
   padding: clamp(1rem, 4vw, 3rem);
 }
 
-.welcome-card {
-  width: 100%;
-  max-width: 36rem;
-  padding: clamp(1.5rem, 5vw, 3rem);
+.aircraft-header {
+  margin-bottom: 1.5rem;
+}
+
+.aircraft-table-container {
+  min-width: 0;
+}
+
+.aircraft-table {
   background: var(--surface);
-  --base-card-surface-box-shadow: 0 0 0 1px var(--border);
 }
 
-.welcome-heading {
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+.aircraft-table th,
+.aircraft-table td {
+  white-space: nowrap;
 }
 
-.welcome-description {
-  margin-top: 1rem;
-  line-height: 1.7;
+.aircraft-table .rt-TableRootTable {
+  --table-row-box-shadow: inset 0 -1px var(--border);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.radix-themes {
+  position: relative;
+  isolation: isolate;
+}
+
+.radix-themes::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 20%, var(--background-glow), transparent 55%),
+    radial-gradient(ellipse at 85% 80%, var(--background-shade), transparent 60%);
+  filter: blur(60px);
+}
+
+.add-aircraft-button {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 2rem;
+  border: 1px solid var(--border);
+}
+
+.add-aircraft-button:enabled:hover {
+  background: var(--background-shade);
+}
+
+.aircraft-form-card {
+  margin-bottom: 1.5rem;
+  background: var(--surface);
+}
+
+.aircraft-form-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.aircraft-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.aircraft-input.is-invalid {
+  outline: 2px solid var(--validation-error);
+  outline-offset: 1px;
+}
+
+.aircraft-input.is-invalid.shake-odd {
+  animation: field-shake-odd 300ms ease-in-out;
+}
+
+.aircraft-input.is-invalid.shake-even {
+  animation: field-shake-even 300ms ease-in-out;
+}
+
+.field-error {
+  margin: 0;
+  color: var(--validation-error);
+}
+
+@keyframes field-shake-odd {
+  0%, 100% { transform: translateX(0); }
+  25%, 75% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
+
+@keyframes field-shake-even {
+  0%, 100% { transform: translateX(0); }
+  25%, 75% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
+
+.toast-viewport {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 100;
+  width: min(24rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aircraft-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  margin-top: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-4);
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: var(--shadow-4);
+}
+
+@media (max-width: 900px) {
+  .aircraft-form-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 500px) {
+  .aircraft-form-fields { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aircraft-input.is-invalid.shake-odd,
+  .aircraft-input.is-invalid.shake-even { animation: none; }
 }
